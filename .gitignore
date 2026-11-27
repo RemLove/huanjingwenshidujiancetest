@@ -1,0 +1,65 @@
+# ============================================================
+# 环境温湿度监测 (OneNet) —— 两工程共存:
+#   OneNet/              STM32F103 CubeMX + Keil MDK
+#   OneNet_esp32c3/      ESP32-C3 ESP-IDF
+# ============================================================
+
+# ---------- Keil MDK 产物 ----------
+*.uvguix.*
+*.uvgui.*
+*.scvd
+*.uvoptx
+*.__i
+*._ia
+*.i
+# *.uvprojx 是工程入口, 必须提交
+*.uvopt
+*.uvproj
+*.Administrator
+*.dbgdt
+JLink*
+*.iex
+*.tra
+*.map
+*.bin
+*.hex
+*.axf
+*.o
+*.d
+*.crf
+*.lnp
+*.lst
+*.dep
+*.htm
+*.plg
+*.sct
+*.bak
+*.ddl
+*.ini
+RTE/
+*.S19
+*.elf
+Listings/
+Objects/
+*.build_log.htm
+*.clean
+build_*.txt
+DebugConfig/
+debug/
+*.Debug
+*.m51
+*.m66
+
+# ---------- ESP-IDF 产物 ----------
+**/build/
+sdkconfig.old
+managed_components/
+
+# ---------- 通用 ----------
+*.tmp
+*.~
+*.orig
+*.log
+*.log.lock
+Thumbs.db
+.DS_Store
