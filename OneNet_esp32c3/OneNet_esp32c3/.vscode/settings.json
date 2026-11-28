@@ -19,12 +19,10 @@
       "inheritDefault": "hidden"
     }
   },
-  "idf.openOcdConfigs": [
-    "board/esp32c3-builtin.cfg"
-  ],
-  "idf.port": "detect",
-  "idf.currentSetup": "D:\\esp\\v6.1\\esp-idf",
-  "idf.customExtraVars": {
-    "IDF_TARGET": "esp32c3"
-  }
+  "clangd.path": "D:\\Espressif\\tools\\esp-clangd\\esp-21.1.3_20260408\\esp-clangd\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=**",
+    "--compile-commands-dir=d:\\Project\\OneNet\\OneNet_esp32c3\\OneNet_esp32c3\\build"
+  ]
 }
