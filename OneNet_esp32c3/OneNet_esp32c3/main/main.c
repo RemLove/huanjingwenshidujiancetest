@@ -3,6 +3,8 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "esp_uart.h"
+#include "wifi.h"
+#include "mqtt.h"
 
 static const char *TAG = "APP";
 
@@ -17,16 +19,29 @@ static void report_task(void *arg)
         if (xQueueReceive(queue, &f, portMAX_DELAY) == pdTRUE)
         {
             ESP_LOGI(TAG, "湿度=%d.%d%%RH 温度=%d.%d℃",
-
                      (int)f.humi_int, (int)f.humi_dec,
                      (int)f.temp_int, (int)f.temp_dec);
+
+            if (Mqtt_Report_Sensor(&f) != ESP_OK)
+            {
+                ESP_LOGW(TAG, "跳过上报(MQTT 未连接)");
+            }
         }
     }
 }
 
 void app_main(void)
 {
+
+    if (!Wifi_Init())
+    {
+        ESP_LOGE(TAG, "wifi 连不上，停止");
+        return;
+    }
+
     QueueHandle_t frame_queue = Esp_Uart_Init();
 
     xTaskCreate(report_task, "report", 3072, frame_queue, 5, NULL);
+
+    Mqtt_Init();
 }
