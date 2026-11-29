@@ -1,4 +1,5 @@
 #include "esp_uart.h"
+#include "esp_log.h"
 
 static const char *TAG = "ESP_UART";
 
@@ -110,4 +111,22 @@ QueueHandle_t Esp_Uart_Init(void)
     xTaskCreate(uart_rx_task, "uart_rx", 3072, queue_handle, 10, NULL);
     // 5.返回队列真实数据
     return queue_handle;
+}
+
+// 命令帧格式 | 0x55 | 0xAA | cmd | val | sum |
+void Esp_Uart_Send_Cmd(uint8_t cmd, uint8_t val)
+{
+    uint8_t frame[ESP_CMD_LEN];
+
+    frame[0] = ESP_CMD_HEAD0;
+    frame[1] = ESP_CMD_HEAD1;
+    frame[2] = cmd;
+    frame[3] = val;
+    frame[4] = (uint8_t)(frame[2] + frame[3]);
+
+    /* 每条下发都打出来：一次只应该有一行，出现两行说明云端下发了两个属性 */
+    ESP_LOGI(TAG, "TX -> %02X %02X %02X %02X %02X",
+             frame[0], frame[1], frame[2], frame[3], frame[4]);
+
+    uart_write_bytes(UART_PORT, frame, ESP_CMD_LEN);
 }

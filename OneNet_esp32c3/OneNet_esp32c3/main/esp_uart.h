@@ -17,6 +17,13 @@
 #define FRAME_LEN 8
 #define FRAME_BODY_LEN 4
 
+/* ---- 下行命令帧：ESP32 -> STM32，共 5 字节 ---- */
+#define ESP_CMD_HEAD0 0x55
+#define ESP_CMD_HEAD1 0xAA
+#define ESP_CMD_LEN 5
+#define ESP_CMD_LED0 0x01
+#define ESP_CMD_LED1 0x02
+
 /* 拆出来的一帧数据 */
 typedef struct
 {
@@ -27,3 +34,5 @@ typedef struct
 } SensorFrame_t;
 
 QueueHandle_t Esp_Uart_Init(void);
+
+void Esp_Uart_Send_Cmd(uint8_t cmd, uint8_t val);

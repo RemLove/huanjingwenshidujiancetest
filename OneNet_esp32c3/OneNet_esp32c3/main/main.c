@@ -30,6 +30,17 @@ static void report_task(void *arg)
     }
 }
 
+static void test_task(void *arg)
+{
+    for (;;)
+    {
+        Esp_Uart_Send_Cmd(ESP_CMD_LED0, 1);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        Esp_Uart_Send_Cmd(ESP_CMD_LED0, 0);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+
 void app_main(void)
 {
 
@@ -42,6 +53,8 @@ void app_main(void)
     QueueHandle_t frame_queue = Esp_Uart_Init();
 
     xTaskCreate(report_task, "report", 3072, frame_queue, 5, NULL);
+
+    // xTaskCreate(test_task, "test", 2048, NULL, 5, NULL);
 
     Mqtt_Init();
 }

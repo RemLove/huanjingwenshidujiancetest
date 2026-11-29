@@ -44,6 +44,7 @@ Objects/
 *.build_log.htm
 *.clean
 build_*.txt
+flash_*.txt
 DebugConfig/
 debug/
 *.Debug
