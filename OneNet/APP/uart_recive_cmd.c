@@ -63,13 +63,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         return;
     }
 
-    /* 下行字节到达探针：调试时取消下面这行的注释
-     *   LED1 以约 10Hz 翻转 -> 字节到位
-     *   LED1 全灭            -> 字节没到（查线序 / 共地 / PA3 是否被板载收发器占用）
-     * 平时保持注释，否则 LED1 会常半亮，干扰 LED1 命令的观察
-     */
-    /* HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin); */
-
     switch (state)
     {
     case RX_WAIT_HEAD0:
