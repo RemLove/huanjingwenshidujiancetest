@@ -110,3 +110,16 @@ void Uart_Recive_Start(void)
 {
     HAL_UART_Receive_IT(&huart2, &s_rx_byte, 1);
 }
+
+/* 串口错误(典型是 ORE 溢出)会让 HAL 中止接收: 不清错并重挂, 接收链路就永久停摆。
+ * 115200 下字节间隔约 87us, 只要中断被长时间屏蔽(Flash 擦写/长临界区)就可能溢出。 */
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance != USART2)
+    {
+        return;
+    }
+    __HAL_UART_CLEAR_OREFLAG(huart);
+    state = RX_WAIT_HEAD0; /* 半帧作废, 从帧头重新同步 */
+    HAL_UART_Receive_IT(&huart2, &s_rx_byte, 1);
+}
