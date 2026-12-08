@@ -98,25 +98,15 @@ int main(void)
 
   HAL_Delay(1000);
 
-  /* ================== 临时自检（定位"点 LED0 两个灯都亮"） ==================
-   * 这里只驱动 LED1（PE5），完全不碰 LED0（PB5）。
-   * 上电后盯住板子看 800ms：
-   *   只有绿灯亮      -> PE5 独立正常，两灯之间没有电气相连，问题回到"命令"上
-   *   红灯也跟着亮    -> PB5 与 PE5 被短接（跳线帽/焊接/杜邦线），软件无解
-   * 定位完把这三行删掉即可。
-   */
-  Led1_On();
-  HAL_Delay(800);
-  Led1_Off();
-
   DHT11_Init();
   Uart_Recive_Start();
+  FLASH_EraseInitTypeDef
 
-  /* USER CODE END 2 */
+      /* USER CODE END 2 */
 
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-  while (1)
+      /* Infinite loop */
+      /* USER CODE BEGIN WHILE */
+      while (1)
   {
     /* USER CODE END WHILE */
 
