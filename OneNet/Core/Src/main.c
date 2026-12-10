@@ -100,13 +100,12 @@ int main(void)
 
   DHT11_Init();
   Uart_Recive_Start();
-  FLASH_EraseInitTypeDef
 
-      /* USER CODE END 2 */
+  /* USER CODE END 2 */
 
-      /* Infinite loop */
-      /* USER CODE BEGIN WHILE */
-      while (1)
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
   {
     /* USER CODE END WHILE */
 
